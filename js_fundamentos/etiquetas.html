@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Etiquetas</title>
+    </head>
+    <body>
+        <h1>Etiquetas</h1>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="formularios.html">Formularios</a></li>
+            <li><a href="etiquetas.html">Etiquetas</a></li>
+        </ul>
+        <form actions = "datos">
+            <fieldset>
+                <label for="nombres">Nombre :</label>
+                <input type="text" id="nombres" name="nombres" required />
+            </fieldset>
+            <fieldset>
+                <button onclick="saludar()">Saludar</button>
+            </fieldset>
+        </form>
+        <script>
+            function saludar() {
+
+              let nombre = document.getElementById('nombres').value.trim();
+              if (nombre == "") {
+                alert('Pon un nombre');
+                return;
+              }
+              alert('¡Hola, ' + nombre + '!');
+
+
+            }
+        </script>
+    </body>
+</html>

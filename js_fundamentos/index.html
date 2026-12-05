@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Js - fundamentos</title>
+    </head>
+    <body>
+        <h1>Fundamentos de Javascript</h1>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="formularios.html">Formularios</a></li>
+            <li><a href="etiquetas.html">Etiquetas</a></li>
+            <li><a href="estilos.html">estilos</a></li>
+        </ul>
+
+        <button onclick="generarTabla()">Generar tabla</button>
+        <div id="botones"></div>
+
+        <div style="background-color: orange" id="tabla">tabla de sumar</div>
+
+        <script>
+            let numero = 4;
+
+            function generarTabla(numeroElegido = numero) {
+                numero = numeroElegido;
+                const inicio = 1;
+                const fin = 12;
+
+                let valor = '<table border="1">';
+
+                for (let i = inicio; i <= fin; i++) {
+                    valor += `<tr><td>${i}</td><td>+</td><td>${numero}</td><td>=</td><td>${i + numero}</td></tr>`;
+                }
+                valor += "</table>";
+
+                const contenedorTabla = document.getElementById("tabla");
+                contenedorTabla.innerHTML = "<h2>Tabla de sumar</h2>" + valor;
+                //alert("Tabla de sumar generada");
+            }
+
+            function generarBotones() {
+                const espacioBotones = document.getElementById("botones");
+                let botones = "";
+
+                for (let i = 1; i <= 12; i++) {
+                    botones += `<button onclick="generarTabla(${i})">${i}</button>`;
+                }
+
+                espacioBotones.innerHTML = botones;
+            }
+
+            generarBotones();
+        </script>
+    </body>
+</html>

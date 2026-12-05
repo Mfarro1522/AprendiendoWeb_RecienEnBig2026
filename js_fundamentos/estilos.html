@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Js - fundamentos</title>
+    </head>
+    <body>
+        <h1>Fundamentos de Javascript</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="formularios.html">Formularios</a></li>
+                <li><a href="etiquetas.html">Etiquetas</a></li>
+                <li><a href="estilos.html">estilos</a></li>
+            </ul>
+
+        </nav>
+ <form action="#">
+     <fieldset>
+         <label for="colorLetra">Color de Letra</label>
+         <input type="color" name="colorLetra" id="colorLetra" value="#000000">
+     </fieldset>
+     <fieldset>
+         <label for="colorFondo">Color de Fondo</label>
+         <input type="color" name="colorFondo" id="colorFondo" value="#FFFFFF">
+     </fieldset>
+     <fieldset>
+         <label for="negrita">Negrita?</label>
+         <input type="checkbox" name="negrita" id="negrita">
+     </fieldset>
+     <fieldset>
+          <label for="cursiva">Cursiva?</label>
+         <input type="checkbox" id="cursiva" onchange="ponerCursiva();">
+
+     </fieldset>
+     <fieldset>
+         <button type="button" onclick="actualizar();">Actualizar</button>
+     </fieldset>
+
+ </form>
+<div id="capa"> Capa de referencia </div>
+ <script>
+ function actualizar() {
+     let colorLetra = document.getElementById("colorLetra").value;
+     let colorFondo = document.getElementById("colorFondo").value;
+     let negrita = document.getElementById("negrita").checked;
+     let cursiva = document.getElementById("cursiva").checked;
+     let capa = document.getElementById("capa");
+     capa.style.color = colorLetra;
+     capa.style.backgroundColor = colorFondo;
+     capa.style.fontWeight = negrita ? "bold" : "normal";
+     capa.style.fontStyle = cursiva ? "italic" : "normal";
+ }
+ </script>
+    </body>
+</html>
